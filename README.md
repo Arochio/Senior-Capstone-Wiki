@@ -42,7 +42,9 @@ Useful pieces to copy:
 
 ## Previewing locally
 
-Search loads pages in the browser, so it needs a local web server rather than opening the files directly:
+Open `index.html` in a browser. Every link points straight at an `index.html` file, so the pages work when opened from disk as well as on GitHub Pages. When linking to another page, do the same, for example `../schedule/index.html` rather than `../schedule/`.
+
+Opened from disk, search only matches page titles, because browsers block pages from reading other local files. For full-text search locally, run a small web server from the repository folder:
 
 ```sh
 python3 -m http.server 8000

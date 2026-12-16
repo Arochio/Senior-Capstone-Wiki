@@ -6,7 +6,7 @@
   var NAV = window.WIKI_NAV || [];
 
   function norm(p) { return (p || "").replace(/^\/|\/$/g, ""); }
-  function href(p) { return ROOT + p; }
+  function href(p) { return ROOT + p + "index.html"; }
   function el(tag, attrs, text) {
     var n = document.createElement(tag);
     for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
@@ -126,7 +126,7 @@
   function loadIndex() {
     if (index) return index;
     index = Promise.all(flatPages().map(function (p) {
-      return fetch(href(p.path) + "index.html")
+      return fetch(href(p.path))
         .then(function (r) { return r.ok ? r.text() : ""; })
         .then(function (htmlText) {
           var doc = new DOMParser().parseFromString(htmlText, "text/html");
@@ -220,8 +220,18 @@
     if (a) a.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
+  // Open links to other sites in a new tab, including any added to pages later.
+  function externalLinksNewTab() {
+    document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(function (a) {
+      if (a.host === window.location.host) return;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+
   buildNav();
   buildBreadcrumbs();
+  externalLinksNewTab();
   buildToc();
   setupSearch();
   setupBackToTop();
