@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Diagram · PadSwipe Wiki</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>window.SITE_ROOT = "../../"; window.PAGE_PATH = "design/class-diagram";</script>
+  <script defer src="../../assets/nav.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="site-title" href="../../">PadSwipe <span>Wiki</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Wiki pages"></nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Show menu" aria-expanded="false">&#9776;</button>
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <a class="gh-link" href="https://github.com/Arochio/Senior-Project-Wiki" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <main id="content">
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+<h1 id="class-diagram">Class Diagram</h1>
+<nav class="toc" aria-label="On this page"></nav>
+
+<p class="figure"><a href="../../Docs/PadSwipe-Class-Diagrams%20(2).png" title="Open full size"><img loading="lazy" src="../../Docs/PadSwipe-Class-Diagrams%20(2).png" alt="PadSwipe class diagram" /></a></p>
+<p>The application is organized in four layers: controllers call services, services call external integrations and work with data classes.</p>
+<h2 id="controllers">Controllers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Controller</th>
+<th>Uses</th>
+<th>Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UserController</td>
+<td>UserService</td>
+<td><code>getProfile</code>, <code>updateProfile</code></td>
+</tr>
+<tr>
+<td>PreferenceController</td>
+<td>UserService</td>
+<td><code>getPreferences</code>, <code>savePreferences</code></td>
+</tr>
+<tr>
+<td>PropertyController</td>
+<td>PropertyFeedService</td>
+<td><code>getFeed</code>, <code>getDetails</code></td>
+</tr>
+<tr>
+<td>SwipeController</td>
+<td>SwipeService</td>
+<td><code>recordSwipe</code>, <code>undoSwipe</code></td>
+</tr>
+<tr>
+<td>FavoriteController</td>
+<td>SwipeService</td>
+<td><code>getFavorites</code>, <code>addFavorite</code>, <code>removeFavorite</code></td>
+</tr>
+<tr>
+<td>ConversationController</td>
+<td>MessagingService</td>
+<td><code>getConversations</code>, <code>getMessages</code>, <code>sendMessage</code></td>
+</tr>
+<tr>
+<td>AnalyticsController</td>
+<td>AnalyticsService</td>
+<td><code>getSwipeStats</code>, <code>getRecommendationStats</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="services">Services</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UserService</td>
+<td>Users, profiles and search preferences</td>
+</tr>
+<tr>
+<td>PropertyFeedService</td>
+<td>Builds a user's feed from the property API and recommendations, and filters out listings already swiped</td>
+</tr>
+<tr>
+<td>RecommendationService</td>
+<td>Generates and ranks property recommendations using the ML model</td>
+</tr>
+<tr>
+<td>SwipeService</td>
+<td>Records and undoes swipes, and manages favorites</td>
+</tr>
+<tr>
+<td>MessagingService</td>
+<td>Conversations and messages, including access checks</td>
+</tr>
+<tr>
+<td>AnalyticsService</td>
+<td>Swipe and recommendation statistics</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="external-integrations">External integrations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PropertyApiClient</td>
+<td>Searches and fetches listings from the external property API and maps them to <code>Property</code></td>
+</tr>
+<tr>
+<td>MLModelClient</td>
+<td>Calls the recommendation model to score candidate properties for a user</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-classes">Data classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Key fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>id, name, email, roles</td>
+</tr>
+<tr>
+<td>SearchPreference</td>
+<td>location, radiusKm, minPrice, maxPrice, minBedrooms, listingType, propertyTypes</td>
+</tr>
+<tr>
+<td>Swipe</td>
+<td>userId, propertyId, direction, createdAt</td>
+</tr>
+<tr>
+<td>Favorite</td>
+<td>userId, propertyId, savedAt</td>
+</tr>
+<tr>
+<td>PropertyRecommendation</td>
+<td>userId, propertyId, score, rank, generatedAt, modelVersion</td>
+</tr>
+<tr>
+<td>Property</td>
+<td>externalId, source, address, latitude, longitude, price, bedrooms, bathrooms, listingType, propertyType</td>
+</tr>
+<tr>
+<td>PropertyImage</td>
+<td>propertyId, url, position</td>
+</tr>
+<tr>
+<td>Conversation</td>
+<td>propertyId (optional), createdAt</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>conversationId, senderId, body, sentAt, readAt</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="enumerations">Enumerations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Enum</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UserRole</td>
+<td>BUYER, SELLER</td>
+</tr>
+<tr>
+<td>SwipeDirection</td>
+<td>LEFT, RIGHT</td>
+</tr>
+<tr>
+<td>ListingType</td>
+<td>SALE, RENTAL</td>
+</tr>
+<tr>
+<td>PropertyType</td>
+<td>HOUSE, APARTMENT, CONDO, TOWNHOUSE</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="design-assumptions">Design assumptions</h2>
+<ul>
+<li>A user can hold both buyer and seller roles.</li>
+<li>Favorites and swipe history are stored separately.</li>
+<li>Recommendations are user-specific. The score is not necessarily a probability.</li>
+<li><code>MLModelClient</code> assumes a separately hosted model. Omit it for an in-process model.</li>
+<li>Persistence and authentication details are left out at this design stage.</li>
+<li>IDs are scalar attributes. Association lines show the matching object relationships.</li>
+</ul>
+
+    </main>
+    <footer class="footer">
+      <a href="#top" id="back-to-top">Back to top</a>
+      <p>PadSwipe senior project &middot; Cooper Graves &amp; Jose Vargas Figueroa</p>
+    </footer>
+  </div>
+</body>
+</html>

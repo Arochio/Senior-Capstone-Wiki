@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Diagram · PadSwipe Wiki</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>window.SITE_ROOT = "../../"; window.PAGE_PATH = "design/activity-diagram";</script>
+  <script defer src="../../assets/nav.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="site-title" href="../../">PadSwipe <span>Wiki</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Wiki pages"></nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Show menu" aria-expanded="false">&#9776;</button>
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <a class="gh-link" href="https://github.com/Arochio/Senior-Project-Wiki" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <main id="content">
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+<h1 id="activity-diagram">Activity Diagram</h1>
+<p class="figure"><a href="../../Docs/ActivityDiagram.drawio.png" title="Open full size"><img loading="lazy" src="../../Docs/ActivityDiagram.drawio.png" alt="Activity diagram" /></a></p>
+<p>The diagram has three swimlanes: <strong>User</strong>, <strong>PadSwipe</strong> and <strong>API</strong>.</p>
+<h2 id="flow">Flow</h2>
+<ol type="1">
+<li>The user logs in or signs up. A new user creates an account, which PadSwipe validates.</li>
+<li>The user sets or updates their preferences, and PadSwipe saves them.</li>
+<li>PadSwipe requests listings. The API retrieves and returns them, and PadSwipe displays them.</li>
+<li>The user swipes on a listing.
+<ul>
+<li><strong>Swipe left:</strong> PadSwipe records the dislike and shows the next listing.</li>
+<li><strong>Swipe right:</strong> the user can view the listing details, and from there choose to contact the realtor or seller, which opens messages.</li>
+</ul></li>
+<li>Every right swipe is saved to the user's liked listings.</li>
+<li>PadSwipe generates personalized recommendations and loops back to displaying listings.</li>
+</ol>
+
+    </main>
+    <footer class="footer">
+      <a href="#top" id="back-to-top">Back to top</a>
+      <p>PadSwipe senior project &middot; Cooper Graves &amp; Jose Vargas Figueroa</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Stack · PadSwipe Wiki</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>window.SITE_ROOT = "../"; window.PAGE_PATH = "tech-stack";</script>
+  <script defer src="../assets/nav.js"></script>
+  <script defer src="../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="site-title" href="../">PadSwipe <span>Wiki</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Wiki pages"></nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Show menu" aria-expanded="false">&#9776;</button>
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <a class="gh-link" href="https://github.com/Arochio/Senior-Project-Wiki" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <main id="content">
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+<h1 id="tech-stack">Tech Stack</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>.NET MAUI Blazor Hybrid</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>.NET 10, Entity Framework Core</td>
+</tr>
+<tr>
+<td>Machine learning</td>
+<td>Python (recommendation model)</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Microsoft SQL Server</td>
+</tr>
+<tr>
+<td>External API</td>
+<td><a href="https://realtyapi.io">realtyapi.io</a> for property listings</td>
+</tr>
+<tr>
+<td>Version control</td>
+<td>GitHub</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>GitHub Actions</td>
+</tr>
+<tr>
+<td>Containerization</td>
+<td>Docker</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><strong>Python was added after the proposal.</strong> In week 5 the team decided to use Python for the machine learning recommendation model. It is tracked as a medium risk in the <a href="../status-reports/">status reports</a>.</li>
+<li><strong>The recommendation model runs as its own service.</strong> The <a href="../design/class-diagram/">class diagram</a> assumes the <code>MLModelClient</code> calls a separately hosted model rather than running it inside the .NET backend.</li>
+<li><strong>Listings come from realtyapi.io.</strong> The team initially waited on approval for other real estate APIs before choosing this one. Depending on an external API is tracked as a medium risk.</li>
+</ul>
+
+    </main>
+    <footer class="footer">
+      <a href="#top" id="back-to-top">Back to top</a>
+      <p>PadSwipe senior project &middot; Cooper Graves &amp; Jose Vargas Figueroa</p>
+    </footer>
+  </div>
+</body>
+</html>

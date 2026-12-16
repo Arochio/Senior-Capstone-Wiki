@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposal · PadSwipe Wiki</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>window.SITE_ROOT = "../"; window.PAGE_PATH = "proposal";</script>
+  <script defer src="../assets/nav.js"></script>
+  <script defer src="../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="site-title" href="../">PadSwipe <span>Wiki</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Wiki pages"></nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Show menu" aria-expanded="false">&#9776;</button>
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <a class="gh-link" href="https://github.com/Arochio/Senior-Project-Wiki" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <main id="content">
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+<h1 id="project-proposal">Project Proposal</h1>
+<nav class="toc" aria-label="On this page"></nav>
+
+<p><strong>Team name:</strong> PadSwipe <strong>Team members:</strong> Cooper Graves, Jose Vargas Figueroa</p>
+<h2 id="business-opportunity">Business opportunity</h2>
+<p>From our own experience, people using real estate apps like Zillow or Realtor.com spend a lot of time scrolling through listings. Those apps let users search for houses and apartments with filters such as price, location and specifications, but they don't always capture what users actually like about a property.</p>
+<p>We are proposing a real estate application with a swipe-based interface, similar to dating apps such as Tinder, to make home searching fun, interactive and more personalized. Users swipe right on listings they like and left on the ones they want to skip. The application uses this information to improve its recommendations.</p>
+<h2 id="who-the-users-will-be">Who the users will be</h2>
+<p>The application targets people in the market to buy or rent a house or apartment.</p>
+<ul>
+<li><strong>First-time homebuyers:</strong> people looking to purchase their first home.</li>
+<li><strong>Renters:</strong> people looking for a house or apartment to rent.</li>
+<li><strong>Homebuyers:</strong> people looking to buy a home.</li>
+<li><strong>Real estate agents:</strong> people who want to show off listings and connect with potential buyers.</li>
+</ul>
+<h2 id="high-level-user-requirements">High level user requirements</h2>
+<ul>
+<li>Account management</li>
+<li>Swiping interactions
+<ul>
+<li>Swipe right for a liked listing</li>
+<li>Swipe left to skip the listing</li>
+</ul></li>
+<li>Information about each listing
+<ul>
+<li>Photos</li>
+<li>Type of listing</li>
+<li>Price</li>
+<li>Size and layout</li>
+<li>Included amenities</li>
+<li>Address or area</li>
+<li>Description</li>
+<li>Additional listing info</li>
+<li>Link to the original listing, if applicable</li>
+</ul></li>
+<li>Customizable search preferences</li>
+<li>Individualized suggestions</li>
+<li>Conversations with the person responsible for the listing
+<ul>
+<li>Message history</li>
+<li>Realtor and seller profiles</li>
+<li>Buyer and renter profiles</li>
+</ul></li>
+<li>A list of liked listings</li>
+</ul>
+<h2 id="technology">Technology</h2>
+<p>See <a href="../tech-stack/">Tech Stack</a>.</p>
+<h2 id="high-level-database-architecture">High level database architecture</h2>
+<p>This is the first outline of the database from the proposal. The finished design is on the <a href="../design/database/">Database (ERD)</a> page.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UserInfo</td>
+<td>ID, Name, Email, Phone number, Password hash, Profile picture</td>
+</tr>
+<tr>
+<td>Preferences</td>
+<td>Locations, Price ranges, Property types, Square footage, Move-in date</td>
+</tr>
+<tr>
+<td>Properties</td>
+<td>Property ID, API listing link or ID, User ID, Date</td>
+</tr>
+<tr>
+<td>Conversations</td>
+<td>Conversation ID, User likes ID, Contact name, User ID</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>Message ID, Conversation ID, Message, Date and time</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p>Source: <a href="../Docs/Senior%20Project%20Proposal.docx">Senior Project Proposal.docx</a></p>
+
+    </main>
+    <footer class="footer">
+      <a href="#top" id="back-to-top">Back to top</a>
+      <p>PadSwipe senior project &middot; Cooper Graves &amp; Jose Vargas Figueroa</p>
+    </footer>
+  </div>
+</body>
+</html>

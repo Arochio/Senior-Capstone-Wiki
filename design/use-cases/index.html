@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use Cases · PadSwipe Wiki</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>window.SITE_ROOT = "../../"; window.PAGE_PATH = "design/use-cases";</script>
+  <script defer src="../../assets/nav.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="site-title" href="../../">PadSwipe <span>Wiki</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Wiki pages"></nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Show menu" aria-expanded="false">&#9776;</button>
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <a class="gh-link" href="https://github.com/Arochio/Senior-Project-Wiki" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <main id="content">
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+<h1 id="uml-use-cases">UML Use Cases</h1>
+<p class="figure"><a href="../../Docs/UML%20Use%20Cases.png" title="Open full size"><img loading="lazy" src="../../Docs/UML%20Use%20Cases.png" alt="UML use case diagram" /></a></p>
+<h2 id="actors">Actors</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>A buyer or renter browsing listings</td>
+</tr>
+<tr>
+<td>Property Owner (Realtor/Seller)</td>
+<td>Lists and manages properties</td>
+</tr>
+<tr>
+<td>Listing API</td>
+<td>The external real estate API that supplies listings</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="use-cases">Use cases</h2>
+<p><strong>User</strong></p>
+<ul>
+<li>Register Account and Log In (both include <em>Authenticate User</em>)</li>
+<li>Manage Account</li>
+<li>Manage Search Preferences</li>
+<li>Swipe on Property
+<ul>
+<li>includes <em>Retrieve Matching Listings</em>, which includes <em>Retrieve Listings from External API</em>, <em>Apply Search Preferences</em> and <em>View Property Details</em></li>
+<li>extended by <em>Save Property to Favorites</em></li>
+</ul></li>
+<li>View Saved Properties</li>
+<li>Contact Realtor/Seller (in-app messaging), which extends <em>View Property Details</em></li>
+</ul>
+<p><strong>Property Owner (Realtor/Seller)</strong></p>
+<ul>
+<li>Manage Listings</li>
+</ul>
+<p><strong>Listing API</strong></p>
+<ul>
+<li>Retrieve Listings from External API</li>
+</ul>
+<p><em>View Property Details</em> includes <em>Retrieve Property Details</em>.</p>
+
+    </main>
+    <footer class="footer">
+      <a href="#top" id="back-to-top">Back to top</a>
+      <p>PadSwipe senior project &middot; Cooper Graves &amp; Jose Vargas Figueroa</p>
+    </footer>
+  </div>
+</body>
+</html>

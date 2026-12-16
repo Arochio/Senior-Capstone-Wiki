@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database (ERD) · PadSwipe Wiki</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script>window.SITE_ROOT = "../../"; window.PAGE_PATH = "design/database";</script>
+  <script defer src="../../assets/nav.js"></script>
+  <script defer src="../../assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="site-title" href="../../">PadSwipe <span>Wiki</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Wiki pages"></nav>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Show menu" aria-expanded="false">&#9776;</button>
+      <div class="search">
+        <input type="search" id="search-input" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <a class="gh-link" href="https://github.com/Arochio/Senior-Project-Wiki" target="_blank" rel="noopener">View on GitHub</a>
+    </header>
+    <main id="content">
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+<h1 id="database-entity-relationship-diagram">Database (Entity Relationship Diagram)</h1>
+<nav class="toc" aria-label="On this page"></nav>
+
+<p class="figure"><a href="../../Docs/PadSwipe_ERD.png" title="Open full size"><img loading="lazy" src="../../Docs/PadSwipe_ERD.png" alt="PadSwipe ERD" /></a></p>
+<p>The database runs on Microsoft SQL Server. <strong>PK</strong> marks a primary key, <strong>FK</strong> a foreign key, and <strong>NN</strong> a required (not null) column.</p>
+<h2 id="tables">Tables</h2>
+<h3 id="userinfo">UserInfo</h3>
+<p>Every account, whether buyer, renter, realtor or seller.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>userInfoId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>firstName</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>lastName</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>email</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>phoneNumber</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>passwordHash</td>
+<td>varbinary</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>userRole</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>homeCity</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>homeState</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>homeZip</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>homeLatitude</td>
+<td>decimal</td>
+<td></td>
+</tr>
+<tr>
+<td>homeLongitude</td>
+<td>decimal</td>
+<td></td>
+</tr>
+<tr>
+<td>dateCreated</td>
+<td>datetime</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="preferences">Preferences</h3>
+<p>One set of search preferences per user.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>preferenceId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>userInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>lowerPrice / upperPrice</td>
+<td>float</td>
+<td>Price range</td>
+</tr>
+<tr>
+<td>lowerSqft / upperSqft</td>
+<td>int</td>
+<td>Size range</td>
+</tr>
+<tr>
+<td>lowerMoveInDate / upperMoveInDate</td>
+<td>date</td>
+<td>Move-in window</td>
+</tr>
+<tr>
+<td>minBedrooms</td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td>minBathrooms</td>
+<td>float</td>
+<td></td>
+</tr>
+<tr>
+<td>preferHouse / preferApartment / preferComplex</td>
+<td>bit</td>
+<td>Property types</td>
+</tr>
+<tr>
+<td>preferRent / preferBuy</td>
+<td>bit</td>
+<td>Listing types</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="searchareas">SearchAreas</h3>
+<p>Areas a user wants to search, each a point and a radius.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>searchAreaId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>userInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>label</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>city / state / zip</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>latitude / longitude</td>
+<td>decimal</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>radiusMiles</td>
+<td>float</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>isActive</td>
+<td>bit</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="properties">Properties</h3>
+<p>Listings, either pulled from the external API or posted by a realtor or seller.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>propertyId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>apiPropertyId</td>
+<td>nvarchar</td>
+<td>NN, the listing's ID in the external API</td>
+</tr>
+<tr>
+<td>userInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, the lister</td>
+</tr>
+<tr>
+<td>price</td>
+<td>float</td>
+<td></td>
+</tr>
+<tr>
+<td>listingType / propertyType</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>address / city / state / zip</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>latitude / longitude</td>
+<td>decimal</td>
+<td></td>
+</tr>
+<tr>
+<td>bedrooms</td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td>bathrooms</td>
+<td>float</td>
+<td></td>
+</tr>
+<tr>
+<td>sqft</td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td>photoUrl</td>
+<td>nvarchar</td>
+<td></td>
+</tr>
+<tr>
+<td>dateListed / dateAccessed</td>
+<td>date</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="swipes">Swipes</h3>
+<p>Every swipe a user makes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>swipeId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>userInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>propertyId</td>
+<td>integer</td>
+<td>FK to Properties, NN</td>
+</tr>
+<tr>
+<td>isLiked</td>
+<td>bit</td>
+<td>NN, right swipe = 1</td>
+</tr>
+<tr>
+<td>timeSwiped</td>
+<td>datetime</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="matches">Matches</h3>
+<p>A liked swipe that connects a user with the property's lister.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>matchId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>swipeId</td>
+<td>integer</td>
+<td>FK to Swipes, NN</td>
+</tr>
+<tr>
+<td>listerUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>status</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>timeMatched</td>
+<td>datetime</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conversations">Conversations</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conversationId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>matchId</td>
+<td>integer</td>
+<td>FK to Matches</td>
+</tr>
+<tr>
+<td>propertyId</td>
+<td>integer</td>
+<td>FK to Properties, NN</td>
+</tr>
+<tr>
+<td>contactUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>userInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="messages">Messages</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>messageId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>conversationId</td>
+<td>integer</td>
+<td>FK to Conversations, NN</td>
+</tr>
+<tr>
+<td>senderUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>message</td>
+<td>text</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>timeSent</td>
+<td>datetime</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>isRead</td>
+<td>bit</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="blocks">Blocks</h3>
+<p>Lets a user block another user.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blockId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>blockerUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>blockedUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>timeBlocked</td>
+<td>datetime</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="reports">Reports</h3>
+<p>Lets a user report another user or a listing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reportId</td>
+<td>integer</td>
+<td>PK, NN</td>
+</tr>
+<tr>
+<td>reporterUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo, NN</td>
+</tr>
+<tr>
+<td>reportedUserInfoId</td>
+<td>integer</td>
+<td>FK to UserInfo</td>
+</tr>
+<tr>
+<td>reportedPropertyId</td>
+<td>integer</td>
+<td>FK to Properties</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>details</td>
+<td>text</td>
+<td></td>
+</tr>
+<tr>
+<td>status</td>
+<td>nvarchar</td>
+<td>NN</td>
+</tr>
+<tr>
+<td>timeReported</td>
+<td>datetime</td>
+<td>NN</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="relationships">Relationships</h2>
+<ul>
+<li>A user has one set of <strong>Preferences</strong> and many <strong>SearchAreas</strong>.</li>
+<li>A user makes many <strong>Swipes</strong>, and each swipe is on one <strong>Property</strong>.</li>
+<li>A liked swipe can become a <strong>Match</strong> with the property's lister.</li>
+<li>A <strong>Conversation</strong> is about one property, between a user and a contact, and can come from a match. It holds many <strong>Messages</strong>.</li>
+<li><strong>Blocks</strong> and <strong>Reports</strong> each link two users, and a report can also point at a property.</li>
+</ul>
+
+    </main>
+    <footer class="footer">
+      <a href="#top" id="back-to-top">Back to top</a>
+      <p>PadSwipe senior project &middot; Cooper Graves &amp; Jose Vargas Figueroa</p>
+    </footer>
+  </div>
+</body>
+</html>
