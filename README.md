@@ -32,11 +32,10 @@ The site appears at `https://arochio.github.io/Senior-Project-Wiki/` a minute or
 4. Add the page to `assets/nav.js` so it shows in the sidebar and search.
 5. Put any new source file in `Docs/` and link to it, for example `../../Docs/StatusReports/Pad%20Swipe%20Status%20Report%20Week%2010.docx` (spaces become `%20`).
 
-To fill in a "Coming soon" page (heuristic evaluation or final presentation), replace the `<div class="callout">` block with the content.
-
 Useful pieces to copy:
 - **Table:** `<div class="table-wrap"><table>…</table></div>`
 - **Diagram:** `<p class="figure"><a href="…/Docs/File.png"><img src="…/Docs/File.png" alt="Description"></a></p>`
+- **Slide gallery:** see `presentations/final/index.html`. Slide images live in `presentations/final/slides/`.
 - **Note box:** `<div class="callout"><p>Text</p></div>`
 - **Contents box:** put `<nav class="toc"></nav>` where you want it. It lists the page's headings automatically.
 
